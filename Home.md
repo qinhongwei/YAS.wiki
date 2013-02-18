@@ -1,46 +1,36 @@
-# Welcome
+# KinectScan
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+## Installation
 
-## Wiki features
+Install the following:
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
+- [QT](http://http://qt-project.org/)
+- [OpenCV](http://opencv.willowgarage.com/wiki/)
+- [OpenEXR](http://www.openexr.com)
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
-
-Go ahead and try:
-
-```
-$ git clone https://bitbucket.org/jbalzer/kinectscan.git/wiki
-```
-
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
-
-## Syntax highlighting
-
-
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
-
-[Pygments]: http://www.pygments.org/
-
-
-Here's an example of some Python code:
+Change to the source code directory and type
 
 ```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
+$ qmake
 ```
+followed by
+
+```
+$ make
+```
+If there are problems with compilation/linkage open the qmake file and check whether it points to the locations of OpenCV and OpenEXR.
+
+For live capture, a Kinect must be connected to your computer, and its device drivers properly installed. A description how to install the driver can be found [here](http://igorbarbosa.com/articles/how-to-install-kin-in-linux-mint-12-ubuntu/).
+
+## Basic Usage
+
+### Live capture
 
 
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
+
+## Theory
 
 
-Have fun!
+Alignment utilizes a random sampling and consesus procedure. First, tentative matches are computed based on SIFT matches:
 
-Test image.
-
-![This is Brian.](./matches.png "Title")
+![Matches](./matches.png)
