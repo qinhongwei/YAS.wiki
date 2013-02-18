@@ -26,7 +26,7 @@ For live capture, a Kinect must be connected to your computer, and its device dr
 
 ![User Interface](./interface.jpg)
 
-### Live capture
+### Live Capture
 
 
 ### Post-processing
