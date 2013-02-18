@@ -4,7 +4,7 @@
 
 Install the following:
 
-- [QT](http://http://qt-project.org/)
+- [QT](http://qt-project.org/)
 - [OpenCV](http://opencv.willowgarage.com/wiki/)
 - [OpenEXR](http://www.openexr.com)
 
