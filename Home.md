@@ -1,4 +1,4 @@
-# KinectScan
+# Quickstart
 
 ## Installation
 
