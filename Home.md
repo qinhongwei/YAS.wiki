@@ -31,8 +31,6 @@ For live capture, a Kinect must be connected to your computer, and its device dr
 
 ### Post-processing
 
-![Test](http://www.youtube.com/v/DXTvbHCG2zI?hl)
-
 ## Theory
 
 
