@@ -31,8 +31,7 @@ For live capture, a Kinect must be connected to your computer, and its device dr
 
 ### Post-processing
 
-<object width="480" height="385"><param name="movie" value="http://www.youtube.com/v/jJECepNeCJ0&amp;hl=en_US&amp;fs=1"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="http://www.youtube.com/watch?v=DXTvbHCG2zI" type="application/x-shockwave-flash" allowscriptaccess="always" allowfullscreen="true" width="480" height="385"></embed></object>
-
+<iframe width="560" height="315" src="http://www.youtube.com/embed/DXTvbHCG2zI" frameborder="0" allowfullscreen></iframe>
 
 ## Theory
 
