@@ -5,3 +5,4 @@
 - Saving and loading of EXR streams.
 - Don't save invalid points in ply file.
 - Crash caused by EXR library under Mac OS.
+- Prune around center of focus.
