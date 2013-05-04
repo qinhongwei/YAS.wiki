@@ -21,5 +21,3 @@ followed by
 $ make
 ```
 If there are problems with compilation/linkage open the qmake file and check whether it points to the locations of OpenCV and OpenEXR.
-
-For live capture, a Kinect must be connected to your computer, and its device drivers properly installed. A description how to install the driver can be found [here](http://igorbarbosa.com/articles/how-to-install-kin-in-linux-mint-12-ubuntu/).
