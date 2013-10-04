@@ -2,22 +2,66 @@
 
 # Quickstart
 
-## Installation
+## Dependencies
+- [OpenNI](http://www.openni.org/OpenNI)
+- [OpenCV](http://opencv.org/)
+- [QT](http://qt-project.org/) (only required by examples with GUI)
+- [OpenEXR](http://www.openexr.com/)
+- [libANN](http://www.cs.umd.edu/~mount/ANN/)
+- [Boost](http://www.boost.org/)
+- [OpenMP](http://openmp.org/wp/) (optional)
 
-Install the following:
+## Build instructions 
 
-- [QT](http://qt-project.org/)
-- [OpenCV](http://opencv.willowgarage.com/wiki/)
-- [OpenEXR](http://www.openexr.com)
+### Installing the driver
 
-Change to the source code directory and type
-
+Download the latest OpenNI driver. Inside */Source/Tools/NiViewer/Makefile* add *LDFLAGS += -L/lib/x86_64-linux-gnu/ -lrt* to line 26. Inside */ThirdParty/PSCommon/BuildSystem/CommonCppMakefile* add *-lpthread* before *-Wl,-rpath ./* in line 97. Type
 ```
-$ qmake
+make
 ```
-followed by
+Root privileges may be requires. Change to the directory */Packaging* and execute
+```
+./ReleaseVersion.py x64
+```
+Under the directory */Final*, you will find the driver package. Unzip it and run the install script
+```
+sudo ./install.sh
+```
+Make sure that all other dependencies are installed in default locations. 
 
+### Building YAS
+
+Clone the repository, e.g., by typing
 ```
-$ make
+git clone git@bitbucket.org:jbalzer/yas.git
 ```
-If there are problems with compilation/linkage open the qmake file and check whether it points to the locations of OpenCV and OpenEXR.
+This will automatically create a subfolder `yas`. Change into this directory
+```
+cd yas
+```
+and create a directory for the out-of-core build, say
+```
+mkdir build
+```
+Call qmake from the build directory speciyfing the location of the subfolder 'Redist' in the driver package, e.g.,
+```
+cd build
+qmake .. "OPENNI_DIR=/home/jbalzer/Workspace/OpenNI
+```
+Start the build process by
+```
+make
+```
+**Important**: Any attempts to install the driver binaries in a system path failed so far (please, contact me if you are more successful). Consequently, you have to copy the contents of */Redist* to the folder that contains the YAS executable, e.g., from within the build directory type
+```
+cp -ra /home/jbalzer/Workspace/OpenNI/Redist/. . 
+```
+Start YAS
+```
+./yas
+```
+and enjoy!
+
+## A note for Mac users
+
+The build process on Max is slightly more involved, the reason being that OpenEXR relies on POSIX semaphores for thread synchronization. MacOS is not 100% POSIX compliant as it does not support semaphores. Any attempt to link against OpenEXR binaries included as part of OpenCV or obtained e.g. through MacPorts will cause a runtime error on EXR export.
