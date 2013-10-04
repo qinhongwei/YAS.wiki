@@ -15,15 +15,15 @@
 
 ### Installing the driver
 
-Download the latest OpenNI driver. Inside */Source/Tools/NiViewer/Makefile* add *LDFLAGS += -L/lib/x86_64-linux-gnu/ -lrt* to line 26. Inside */ThirdParty/PSCommon/BuildSystem/CommonCppMakefile* add *-lpthread* before *-Wl,-rpath ./* in line 97. Type
+Download the latest OpenNI driver. Inside `/Source/Tools/NiViewer/Makefile` add `LDFLAGS += -L/lib/x86_64-linux-gnu/ -lrt` to line 26. Inside `/ThirdParty/PSCommon/BuildSystem/CommonCppMakefile` add `-lpthread` before `-Wl,-rpath ./` in line 97. Type
 ```
 make
 ```
-Root privileges may be requires. Change to the directory */Packaging* and execute
+Root privileges may be requires. Change to the directory ```/Packaging``` and execute
 ```
 ./ReleaseVersion.py x64
 ```
-Under the directory */Final*, you will find the driver package. Unzip it and run the install script
+Under the directory `/Final`, you will find the driver package. Unzip it and run the install script
 ```
 sudo ./install.sh
 ```
@@ -43,7 +43,7 @@ and create a directory for the out-of-core build, say
 ```
 mkdir build
 ```
-Call qmake from the build directory speciyfing the location of the subfolder 'Redist' in the driver package, e.g.,
+Call qmake from the build directory speciyfing the location of the subfolder `Redist` in the driver package, e.g.,
 ```
 cd build
 qmake .. "OPENNI_DIR=/home/jbalzer/Workspace/OpenNI
@@ -52,7 +52,7 @@ Start the build process by
 ```
 make
 ```
-**Important**: Any attempts to install the driver binaries in a system path failed so far (please, contact me if you are more successful). Consequently, you have to copy the contents of */Redist* to the folder that contains the YAS executable, e.g., from within the build directory type
+**Important**: Any attempts to install the driver binaries in a system path failed so far (please, contact me if you are more successful). Consequently, you have to copy the contents of `/Redist` to the folder that contains the YAS executable, e.g., from within the build directory type
 ```
 cp -ra /home/jbalzer/Workspace/OpenNI/Redist/. . 
 ```
