@@ -43,7 +43,7 @@ and create a directory for the out-of-core build, say
 ```
 mkdir build
 ```
-Call qmake from the build directory speciyfing the location of the driver package, e.g.,
+Call qmake from the build directory specifying the location of the driver package, e.g.,
 ```
 cd build
 qmake .. "OPENNI_DIR=/home/jbalzer/Workspace/OpenNI
