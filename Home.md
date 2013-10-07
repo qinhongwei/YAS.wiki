@@ -5,7 +5,7 @@
 ## Dependencies
 - [OpenNI](http://www.openni.org/OpenNI)
 - [OpenCV](http://opencv.org/)
-- [QT](http://qt-project.org/) (only required by examples with GUI)
+- [QT](http://qt-project.org/)
 - [OpenEXR](http://www.openexr.com/)
 - [libANN](http://www.cs.umd.edu/~mount/ANN/)
 - [Boost](http://www.boost.org/)
