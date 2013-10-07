@@ -52,7 +52,7 @@ Start the build process by
 ```
 make
 ```
-**Important**: Any attempts to install the driver binaries in a system path failed so far (please, contact me if you are more successful). Consequently, you have to copy the contents of `/Redist` to the folder that contains the YAS executable, e.g., from within the build directory type
+**Important**: Any attempts to install the driver binaries in a system path failed so far (please, contact me if you are more successful). Consequently, you have to copy the contents of `$OPENNI_DIR/Redist` to the folder that contains the YAS executable, e.g., from within the build directory type
 ```
 cp -ra /home/jbalzer/Workspace/OpenNI/Redist/. . 
 ```
