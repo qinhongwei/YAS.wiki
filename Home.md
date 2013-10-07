@@ -2,6 +2,10 @@
 
 # Quickstart
 
+## Contributors
+- [J. Balzer](https://sites.google.com/site/jonabalzer/)
+- [T. Moerwald](http://users.acin.tuwien.ac.at/tmoerwald/)
+
 ## Dependencies
 - [OpenNI](http://www.openni.org/OpenNI)
 - [OpenCV](http://opencv.org/)
