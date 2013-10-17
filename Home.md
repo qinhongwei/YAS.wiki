@@ -50,7 +50,7 @@ mkdir build
 Call qmake from the build directory specifying the location of the driver package (which you extracted previously from the archive in `/Packaging/Final`), e.g.,
 ```
 cd build
-qmake .. "OPENNI_DIR=/home/jbalzer/Workspace/OpenNI
+qmake .. "OPENNI_DIR=/home/jbalzer/Workspace/OpenNI"
 ```
 Start the build process by
 ```
