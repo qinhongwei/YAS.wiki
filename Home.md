@@ -2,9 +2,17 @@
 
 # Quickstart
 
+## Theory
+
+Details on the underlying theory can be found in
+
+> J. Balzer, M. Peters, S. Soatto: Volumetric Reconstruction Applied to Perceptual Studies of Size and Weight IEEE WACV, 2014.
+
+Please cite if you use the software in your own published work. 
+
 ## Contributors
 - [J. Balzer](https://sites.google.com/site/jonabalzer/)
-- [T. Moerwald](http://users.acin.tuwien.ac.at/tmoerwald/)
+- [T. Mörwald](http://users.acin.tuwien.ac.at/tmoerwald/)
 
 ## Dependencies
 - [OpenNI](http://www.openni.org/OpenNI)
