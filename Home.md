@@ -1,4 +1,4 @@
-[Home](Home.md)
+Home | [Documentation](Documentation.md) | [Tutorials](Tutorials.md)
 
 # Quickstart
 
