@@ -2,6 +2,10 @@ Home | [Documentation](Documentation.md) | [Tutorials](Tutorials.md)
 
 # Quickstart
 
+
+[![YAS](http://img.youtube.com/vi/T1rRg-LkLio/0.jpg)](http://www.youtube.com/watch?v=T1rRg-LkLio)
+
+
 ## Theory
 
 Details on the underlying theory can be found in
