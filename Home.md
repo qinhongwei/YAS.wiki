@@ -28,19 +28,21 @@ A preprint is available [here](http://arxiv.org/abs/1311.2642
 
 ### Installing the driver
 
-Download the latest OpenNI driver. Inside `/Source/Tools/NiViewer/Makefile` add `LDFLAGS += -L/lib/x86_64-linux-gnu/ -lrt` to line 26. Inside `/ThirdParty/PSCommon/BuildSystem/CommonCppMakefile` add `-lpthread` before `-Wl,-rpath ./` in line 97. Type
+If you haven't upgraded your Ubuntu to version 13.04 or 13.10, you should be fine with the precompiled binaries which can be download from the [Primesense website](http://www.openni.org/openni-sdk/). Simply unzip the driver and call the install script, while the sensor is not connected to your machine. Once the driver is installed, a good test to verify whether it is working properly is to plug in your device and run the `SimpleViewer` located in the subfolder `/Samples/Bin`.
+
+Otherwise, you will need to download the sources from [GitHub](https://github.com/OpenNI/OpenNI2). Inside the make file `ThirdParty/PSCommon/BuildSystem/CommonCppMakefile` add `pthread` to the variable `$USED_LIBS` in line 29. From inside the root directory call 
 ```
-make
+sudo make
 ```
-Root privileges may be requires. Change to the directory ```/Packaging``` and execute
+Create a folder 
 ```
-./ReleaseVersion.py x64
+mkdir Redist
 ```
-Under the directory `/Final`, you will find the driver package. Unzip it and run the install script
+and copy the contents of `/Bin/x64-Release` to it. Run 
 ```
 sudo ./install.sh
 ```
-Make sure that all other dependencies are installed in default locations. 
+
 
 ### Building YAS
 
