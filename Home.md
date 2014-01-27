@@ -10,7 +10,7 @@ Home | [Documentation](Documentation.md) | [Tutorials](Tutorials.md)
 
 Details on the underlying theory can be found in
 
-> J. Balzer, M. Peters, S. Soatto: Volumetric Reconstruction Applied to Perceptual Studies of Size and Weight IEEE WACV, 2014.
+> J. Balzer, M. Peters, S. Soatto: Volumetric Reconstruction Applied to Perceptual Studies of Size and Weight, IEEE WACV, 2014.
 
 A preprint is available [here](http://arxiv.org/abs/1311.2642
 ). Please cite if you use the software in your own published work. 
