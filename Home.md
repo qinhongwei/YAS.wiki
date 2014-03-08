@@ -51,7 +51,7 @@ sudo ./install.sh
 
 Clone the repository, e.g., by typing
 ```
-git clone git@bitbucket.org:jbalzer/yas.git
+git clone https://bitbucket.org/jbalzer/yas.git
 ```
 This will automatically create a subfolder `yas`. Change into this directory
 ```
