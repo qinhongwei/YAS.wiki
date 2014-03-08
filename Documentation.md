@@ -10,8 +10,9 @@
 - *Run* Start displaying the live RGB and depth stream. 
 - *Min/Max* This sets a minimum/maximum clipping depth which is applied whenever the stored disparity data is exported or converted to depths for alignment.
 - *Store* This pushes the current live image to a stack of stored images. These can be aligned with each other, combined into a common Poisson reconstruction, or exported separately to various formats.
-
-- File
-  - Open skaös dkslöd ksaöld
-  - skdlaösdka
-    
+- *File*
+    - *Open...* Import EXR files. Make sure that the A-chanell contains disparities and not depths (because it is possible to export depths). Can also be used to open an ONI file stream. This disables the physical sensor for the remaining execution time of the program.
+    - *Save...* Save the current stored image to file. The following formats are supported:
+        - *PNG* Only contains the RGB image.
+        - *EXR* RGBA image in half float precision. The alpha channel will hold raw disparities unless specified otherwise in the I/O tab of the preference menu. The view point matrix is also embedded and is restored when using *Open...*
+        - *PLY* Saves a triangle mesh. Empty if Poisson reconstruction has not been performed, yet. The raw point clouds can be written to disk with *Save all...*
