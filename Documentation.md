@@ -1,3 +1,5 @@
 [Home](Home.md) | Documentation | [Tutorials](Tutorials.md)
 
-![Main screen](main.png)
+# Home screen
+
+![](main.png)
