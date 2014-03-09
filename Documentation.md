@@ -42,8 +42,19 @@ This tab is for setting the calibration parameters of the RGBD sensor.
     - *Focal lengths* In pixels. 
     - *Principal point* In pixels.
     - *Distortion*
-        - *Radial* These correspond to the parameters k0, k3, and k4 in the OpenCV convention.
+        - *Radial* These correspond to the parameters k0, k1, and k4 as defined in the documentation of Bouget's camera calibration toolbox.
+		- *Tangential* Distortion parameters k2 and k3 according to Bouget.
+    - *Translation* The location of the depth camera origin in RGB camera coordinates. Used to build the transformation from RGB to depth camera coordinates. 
+	- *Rotation* Rotation matrix used in the transformation from RGB to depth camera coordinates. 
 - *Depth*
+    - *Focal lengths* In pixels. 
+    - *Principal point* In pixels.
+    - *Distortion*
+        - *Radial* These correspond to the parameters k0, k1, and k4 as defined in the documentation of Bouget's camera calibration toolbox.
+		- *Tangential* Distortion parameters k2 and k3 according to Bouget.
+    - *Range* Operating range of the depth sensor in meters.
+	- *Disparity map* Two parameters describing the relationship between disparity and depth. Can be obtained with Herrera's calibration toolbox.
+	- *Error pattern* Two parameters specifying the influence of the spatial rectification pattern of Herrera's error model. The pattern can be loaded from a binary file storing it in single precision and row-major ordering by clicking on *Load*. So far it could not be observed, however, that its application has significant influence on the reconstruction quality. 
 - *Apply* Apply changes. If this button is not pressed the changes will not take effect.
 - *Save* Save calibration parameters to file.
 - *Load* Load calibration parameters from file. **Make sure that *Apply* is pressed after loading the parameters from file.**
@@ -51,6 +62,21 @@ This tab is for setting the calibration parameters of the RGBD sensor.
 ## Alignment
 
 ![](pref_alignment.png)
+
+This tab contains all parameters related to view alignment. 
+
+- *Initialization*
+    - *Number of SIFT features* The number of best features to retain. The features are ranked by their scores (measured in SIFT algorithm as the local contrast). 
+    - *Number of SIFT octaves* The number of layers in each octave. 3 is the value used in D. Lowe paper. The number of octaves is computed automatically from the image resolution.
+    - *SIFT point threshold*  The contrast threshold used to filter out weak features in semi-uniform (low-contrast) regions. The larger the threshold, the less features are produced by the detector.
+    - *SIFT egde threshold* The threshold used to filter out edge-like features. Note that the its meaning is different from the contrastThreshold, i.e. the larger the edgeThreshold, the less features are filtered out (more features are retained).
+    - *Feature rejection threshold* Parameter of Lowe's ratio test (relative distance between first and second nearest neighbor such that the match is accepted).
+    - *RANSAC sample size* Number of random correpondence triplets drawn for consensus.
+    - *Acceptance threshold* Euclidean distance between points in meters such that they are accepted as inliers.
+- *Refinement*
+    - *Number of ICP steps* Number of iterative closest-points interations carried out for alignement refinedment. Set to 0 to disable refinement.
+- *Misc*
+   - *Center CS* If this box is checked, following the execution of *Align all...*, a ground plane (if existent) is estimated by a RANSAC-type procedure. The world reference frame is moved from the camera frame of the first view to the barycenter of the measured subset of this plane with its z-axis aligned with the ground plane normal. Selecting this option is never harmful as the relative poses of all views is maintaind. Aligning the world coordinates system with the ground plane is beneficial for volume estimation. 
 
 ## Reconstruction
 
@@ -60,9 +86,21 @@ This tab is for setting the calibration parameters of the RGBD sensor.
 
 ![](pref_visualization.png)
 
+- *Occlusion threshold* Minimum depth variance of four neighboring pixels before it is marked as an occlusion (red) in the live stream.
+
 ## I/O
 
 ![](pref_io.png)
+
+File format options. 
+
+- *PLY* 
+    - *Binary* Save in binary or ASCII format.
+- *EXR*
+	- *Save depth* Convert disparities to depths before saving. Only select this option for processing the data in third-party applications. YAS expects disparities when reading EXR files.
+    - *Align with RGB* Pull back the depth image to the domain of the RGB image. This brings the color and depth values at a pixel in correspondence.
+
+
 
 # OpenGL viewer
 
