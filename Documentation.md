@@ -63,7 +63,7 @@ This tab is for setting the calibration parameters of the RGBD sensor.
 
 ![](pref_alignment.png)
 
-This tab contains all parameters related to view alignment. 
+This tab contains all parameters related to view alignment. More infos on the SIFT parameters can be found in the [OpenCV documentation](http://docs.opencv.org/modules/nonfree/doc/feature_detection.html?highlight=sift#sift).
 
 - *Initialization*
     - *Number of SIFT features* The number of best features to retain. The features are ranked by their scores (measured in SIFT algorithm as the local contrast). 
@@ -81,6 +81,17 @@ This tab contains all parameters related to view alignment.
 ## Reconstruction
 
 ![](pref_reconstruction.png)
+
+Parameters of screened [Poisson surface reconstruction](http://www.cs.jhu.edu/~misha/Code/PoissonRecon/Version5.71/).
+
+- *Depth* This integer is the maximum depth of the tree that will be used for surface reconstruction. Running at depth d corresponds to solving on a voxel grid whose resolution is no larger than 2^d x 2^d x 2^d. Note that since the reconstructor adapts the octree to the sampling density, the specified reconstruction depth is only an upper bound.
+- *Point weight* This floating point value specifies the importants that interpolation of the point samples is given in the formulation of the screened Poisson equation. The results of the original (unscreened) Poisson Reconstruction can be obtained by setting this value to 0.
+- *Samples per node* This floating point value specifies the minimum number of sample points that should fall within an octree node as the octree construction is adapted to sampling density. For noise-free samples, small values in the range [1.0 - 5.0] can be used. For more noisy samples, larger values in the range [15.0 - 20.0] may be needed to provide a smoother, noise-reduced, reconstruction.
+- *Scale* This floating point value specifies the ratio between the diameter of the cube used for reconstruction and the diameter of the samples' bounding cube.
+- *Solver iterations* Maximum number of iterations of the linear solver. 
+- *Solver accuracy* Value of the residual below which to terminate the iterative linear solver.
+- *Confidence* Enabling this flag tells the reconstructor to use the size of the normals as confidence information. When the flag is not enabled, all normals are normalized to have unit-length prior to reconstruction.
+- *Polygon mesh* Enabling this flag tells the reconstructor to output a polygon mesh (rather than triangulating the results of Marching Cubes).
 
 ## Visualization
 
@@ -100,12 +111,14 @@ File format options.
 	- *Save depth* Convert disparities to depths before saving. Only select this option for processing the data in third-party applications. YAS expects disparities when reading EXR files.
     - *Align with RGB* Pull back the depth image to the domain of the RGB image. This brings the color and depth values at a pixel in correspondence.
 
-
-
 # OpenGL viewer
 
 ![](3dviewer.png)
 
-
+- *Press Z key* Reset view to stored view point.
+- *Wheel* Translate camera in z direction.
+- *Left mouse button* Pan/tilt view.
+- *Middle mouse button* Translate in x/y directiob.
+- *Right mouse button* Translate in z direction.
 
 
