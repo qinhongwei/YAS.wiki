@@ -82,4 +82,4 @@ and enjoy!
 
 ### A note for Mac users
 
-The build process on Max is slightly more involved, the reason being that OpenEXR relies on POSIX semaphores for thread synchronization. MacOS is not 100% POSIX compliant as it does not support semaphores. Any attempt to link against OpenEXR binaries included as part of OpenCV or obtained e.g. through MacPorts will cause a runtime error on EXR export.
+The build process on Max is slightly more involved, the reason being that OpenEXR relies on POSIX semaphores for thread synchronization. MacOS is not 100% POSIX compliant as it does not support semaphores. Any attempt to link against OpenEXR binaries included as part of OpenCV or obtained e.g. through MacPorts will cause a runtime error on EXR export. If you are working on MacOS you will have to build the OpenEXR library from source with semaphore support deactivated.
