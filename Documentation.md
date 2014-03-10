@@ -19,7 +19,7 @@
         - *TXT* Textual representation of homogeneous vantage point matrices as well as intrinsics of the RGB and depth camera.
         - *PGM* Contains disparity image. Can be used as input to Herrera's calibration toolbox.
         - *R4R* Normal map computed by finite-differencing applied to the depth image in R4R format.
-    - *Save all...* Save all stored images. If the file name does not end with a suitable extension, the format selected in the options combo sbox in the dialogue window is used. The image number is automatically appended to the file name. If the PLY format is chosen, the depth images are saved as oriented and colored point clouds w.r.t. to the world reference frame.
+    - *Save all...* Save all stored images. If the file name does not end with a suitable extension, the format selected in the options combo box in the dialogue window is used. The image number is automatically appended to the file name. If the PLY format is chosen, the depth images are saved as oriented and colored point clouds w.r.t. to the world reference frame.
     - *Exit* Quit the program.
 - *View*
     - *3D View...* Open the OpenGL viewer which displays the currently selected stored depth image as a point cloud along with a visualization of the local camera reference frame.
@@ -28,7 +28,7 @@
     - *Poisson* Transform local point clouds to world reference frame and merge them. Then perform Poisson surface reconstruction. The output is rendered in the OpenGL viewer window and can be saved to disk by choosing the PLY format in the *File:Save..." menu.
     - *Align*
         - *Current* Triggers alignment of the currently selected stores view with the next in storage. Has no effect if the last image in the stack is selected.
-        - *All* Align all stored views with each other. Note that the overlap between view is not inferred automatically. Alignment proceeds pairwise starting from the firt image which is chosen to be the world reference frame. 
+        - *All* Align all stored views with each other. Note that the overlap between view is not inferred automatically. Alignment proceeds pairwise starting from the first image which is chosen to be the world reference frame. 
 
 # Preferences
 
@@ -69,14 +69,14 @@ This tab contains all parameters related to view alignment. More infos on the SI
     - *Number of SIFT features* The number of best features to retain. The features are ranked by their scores (measured in SIFT algorithm as the local contrast). 
     - *Number of SIFT octaves* The number of layers in each octave. 3 is the value used in D. Lowe paper. The number of octaves is computed automatically from the image resolution.
     - *SIFT point threshold*  The contrast threshold used to filter out weak features in semi-uniform (low-contrast) regions. The larger the threshold, the less features are produced by the detector.
-    - *SIFT egde threshold* The threshold used to filter out edge-like features. Note that the its meaning is different from the contrastThreshold, i.e. the larger the edgeThreshold, the less features are filtered out (more features are retained).
+    - *SIFT egde threshold* The threshold used to filter out edge-like features. Note that the its meaning is different from the point threshold, i.e. the larger the edge threshold, the less features are filtered out (more features are retained).
     - *Feature rejection threshold* Parameter of Lowe's ratio test (relative distance between first and second nearest neighbor such that the match is accepted).
-    - *RANSAC sample size* Number of random correpondence triplets drawn for consensus.
+    - *RANSAC sample size* Number of random correspondence triplets drawn for consensus.
     - *Acceptance threshold* Euclidean distance between points in meters such that they are accepted as inliers.
 - *Refinement*
-    - *Number of ICP steps* Number of iterative closest-points interations carried out for alignement refinedment. Set to 0 to disable refinement.
+    - *Number of ICP steps* Number of iterative closest-points iterations carried out for alignment refinedment. Set to 0 to disable refinement.
 - *Misc*
-   - *Center CS* If this box is checked, following the execution of *Align all...*, a ground plane (if existent) is estimated by a RANSAC-type procedure. The world reference frame is moved from the camera frame of the first view to the barycenter of the measured subset of this plane with its z-axis aligned with the ground plane normal. Selecting this option is never harmful as the relative poses of all views is maintaind. Aligning the world coordinates system with the ground plane is beneficial for volume estimation. 
+   - *Center CS* If this box is checked, following the execution of *Align all...*, a ground plane (if existent) is estimated by a RANSAC-type procedure. The world reference frame is moved from the camera frame of the first view to the barycenter of the measured subset of this plane with its z-axis aligned with the ground plane normal. Selecting this option is never harmful as the relative poses of all views is maintained. Aligning the world coordinates system with the ground plane is beneficial for volume estimation. 
 
 ## Reconstruction
 
@@ -85,7 +85,7 @@ This tab contains all parameters related to view alignment. More infos on the SI
 Parameters of screened [Poisson surface reconstruction](http://www.cs.jhu.edu/~misha/Code/PoissonRecon/Version5.71/).
 
 - *Depth* This integer is the maximum depth of the tree that will be used for surface reconstruction. Running at depth d corresponds to solving on a voxel grid whose resolution is no larger than 2^d x 2^d x 2^d. Note that since the reconstructor adapts the octree to the sampling density, the specified reconstruction depth is only an upper bound.
-- *Point weight* This floating point value specifies the importants that interpolation of the point samples is given in the formulation of the screened Poisson equation. The results of the original (unscreened) Poisson Reconstruction can be obtained by setting this value to 0.
+- *Point weight* This floating point value specifies the importance that interpolation of the point samples is given in the formulation of the screened Poisson equation. The results of the original (unscreened) Poisson Reconstruction can be obtained by setting this value to 0.
 - *Samples per node* This floating point value specifies the minimum number of sample points that should fall within an octree node as the octree construction is adapted to sampling density. For noise-free samples, small values in the range [1.0 - 5.0] can be used. For more noisy samples, larger values in the range [15.0 - 20.0] may be needed to provide a smoother, noise-reduced, reconstruction.
 - *Scale* This floating point value specifies the ratio between the diameter of the cube used for reconstruction and the diameter of the samples' bounding cube.
 - *Solver iterations* Maximum number of iterations of the linear solver. 
@@ -118,7 +118,7 @@ File format options.
 - *Press Z key* Reset view to stored view point.
 - *Wheel* Translate camera in z direction.
 - *Left mouse button* Pan/tilt view.
-- *Middle mouse button* Translate in x/y directiob.
+- *Middle mouse button* Translate in x/y direction.
 - *Right mouse button* Translate in z direction.
 
 
