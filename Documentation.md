@@ -1,6 +1,12 @@
 [Home](Home.md) | Documentation | [Tutorials](Tutorials.md)
 
-# Home screen
+## Overview
+
+1. [Home screen](#markdown-header-home-screen)
+2. [Preferences](#markdown-header-preferences)
+3. [Viewer](#markdown-header-opengl-viewer)
+
+## Home screen
 
 ![](main.png)
 
@@ -30,9 +36,9 @@
         - **Current** Triggers alignment of the currently selected stores view with the next in storage. Has no effect if the last image in the stack is selected.
         - **All** Align all stored views with each other. Note that the overlap between view is not inferred automatically. Alignment proceeds pairwise starting from the first image which is chosen to be the world reference frame. 
 
-# Preferences
+## Preferences
 
-## Sensor
+### Sensor
 
 ![](pref_sensor.png)
 
@@ -59,7 +65,7 @@ This tab is for setting the calibration parameters of the RGBD sensor.
 - **Save** Save calibration parameters to file.
 - **Load** Load calibration parameters from file. **Make sure that *Apply* is pressed after loading the parameters from file.**
 
-## Alignment
+### Alignment
 
 ![](pref_alignment.png)
 
@@ -78,7 +84,7 @@ This tab contains all parameters related to view alignment. More infos on the SI
 - **Misc**
    - **Center CS** If this box is checked, following the execution of **Align all...**, a ground plane (if existent) is estimated by a RANSAC-type procedure. The world reference frame is moved from the camera frame of the first view to the barycenter of the measured subset of this plane with its z-axis aligned with the ground plane normal. Selecting this option is never harmful as the relative poses of all views is maintained. Aligning the world coordinates system with the ground plane is beneficial for volume estimation. 
 
-## Reconstruction
+### Reconstruction
 
 ![](pref_reconstruction.png)
 
@@ -93,13 +99,13 @@ Parameters of screened [Poisson surface reconstruction](http://www.cs.jhu.edu/~m
 - **Confidence** Enabling this flag tells the reconstructor to use the size of the normals as confidence information. When the flag is not enabled, all normals are normalized to have unit-length prior to reconstruction.
 - **Polygon mesh** Enabling this flag tells the reconstructor to output a polygon mesh (rather than triangulating the results of Marching Cubes).
 
-## Visualization
+### Visualization
 
 ![](pref_visualization.png)
 
 - **Occlusion threshold** Minimum depth variance of four neighboring pixels before it is marked as an occlusion (red) in the live stream.
 
-## I/O
+### I/O
 
 ![](pref_io.png)
 
@@ -111,7 +117,7 @@ File format options.
 	- **Save depth** Convert disparities to depths before saving. Only select this option for processing the data in third-party applications. YAS expects disparities when reading EXR files.
     - **Align with RGB** Pull back the depth image to the domain of the RGB image. This brings the color and depth values at a pixel in correspondence.
 
-# OpenGL viewer
+## OpenGL viewer
 
 ![](3dviewer.png)
 
