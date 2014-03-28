@@ -2,11 +2,13 @@ Home | [Documentation](Documentation.md) | [Tutorials](Tutorials.md)
 
 # Quickstart
 
+1. [Introduction](#Introduction)
+2. [Building YAS](#Build instructions)
+3. [Basic usage](#Basic usage)
 
-[![YAS](http://img.youtube.com/vi/T1rRg-LkLio/0.jpg)](http://www.youtube.com/watch?v=T1rRg-LkLio)
+## Introduction
 
-
-## Theory
+### Theory
 
 Details on the underlying theory can be found in
 
@@ -15,7 +17,7 @@ Details on the underlying theory can be found in
 A preprint is available [here](http://arxiv.org/abs/1311.2642
 ). Please cite if you use the software in your own published work. 
 
-## Features
+### Features
 
 - acquisition and wide-baseline alignment of RGBD images 
 - elaborate sensor model 
@@ -32,11 +34,13 @@ A preprint is available [here](http://arxiv.org/abs/1311.2642
 	- reconstructed triangular mesh (PLY)
 - 3d viewer
 
-## Contributors
+### Contributors
 - [J. Balzer](https://sites.google.com/site/jonabalzer/)
 - [T. Mörwald](http://users.acin.tuwien.ac.at/tmoerwald/)
 
-## Dependencies
+## Build instructions 
+
+### Dependencies
 - [OpenNI](http://www.openni.org/OpenNI)
 - [OpenCV](http://opencv.org/)
 - [QT](http://qt-project.org/)
@@ -44,8 +48,6 @@ A preprint is available [here](http://arxiv.org/abs/1311.2642
 - [libANN](http://www.cs.umd.edu/~mount/ANN/)
 - [Boost](http://www.boost.org/)
 - [OpenMP](http://openmp.org/wp/) (optional)
-
-## Build instructions 
 
 ### Installing the driver
 
