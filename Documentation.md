@@ -9,7 +9,7 @@
 - *Step* Record and display a single frame. Clicking this button only has an effect when the live stream is paused.
 - *Run* Start displaying the live RGB and depth stream. 
 - *Min/Max* This sets a minimum/maximum clipping depth which is applied whenever the stored disparity data is exported or converted to depths for alignment.
-- *Store* This pushes the current live image to a stack of stored images. These can be aligned with each other, combined into a common Poisson reconstruction, or exported separately to various formats. Note that the overlap between view is not inferred automatically. Alignment proceeds pairwise starting from the firt image which is chosen to be the world reference frame. 
+- *Store* This pushes the current live image to a stack of stored images. These can be aligned with each other, combined into a common Poisson reconstruction, or exported separately to various formats. Note that the overlap between view is not inferred automatically. Alignment proceeds pairwise starting from the first image which is chosen to be the world reference frame. Capture can also be triggered by hitting the enter key.  
 - *File*
     - *Open...* Import EXR files. Make sure that the alpha channel contains disparities and not depths (because it is possible to export depths). Can also be used to open an ONI file stream. This disables the physical sensor for the remaining execution time of the program.
     - *Save...* Save the current stored image to file. If the file name does not end with a suitable extension, the format selected in the options combo box in the dialogue window is used. The following formats are supported:
@@ -69,12 +69,12 @@ This tab contains all parameters related to view alignment. More infos on the SI
     - *Number of SIFT features* The number of best features to retain. The features are ranked by their scores (measured in SIFT algorithm as the local contrast). 
     - *Number of SIFT octaves* The number of layers in each octave. 3 is the value used in D. Lowe paper. The number of octaves is computed automatically from the image resolution.
     - *SIFT point threshold*  The contrast threshold used to filter out weak features in semi-uniform (low-contrast) regions. The larger the threshold, the less features are produced by the detector.
-    - *SIFT egde threshold* The threshold used to filter out edge-like features. Note that the its meaning is different from the point threshold, i.e. the larger the edge threshold, the less features are filtered out (more features are retained).
+    - *SIFT edge threshold* The threshold used to filter out edge-like features. Note that the its meaning is different from the point threshold, i.e. the larger the edge threshold, the less features are filtered out (more features are retained).
     - *Feature rejection threshold* Parameter of Lowe's ratio test (relative distance between first and second nearest neighbor such that the match is accepted).
     - *RANSAC sample size* Number of random correspondence triplets drawn for consensus.
     - *Acceptance threshold* Euclidean distance between points in meters such that they are accepted as inliers.
 - *Refinement*
-    - *Number of ICP steps* Number of iterative closest-points iterations carried out for alignment refinedment. Set to 0 to disable refinement.
+    - *Number of ICP steps* Number of iterative closest-points iterations carried out for alignment refinement. Set to 0 to disable refinement.
 - *Misc*
    - *Center CS* If this box is checked, following the execution of *Align all...*, a ground plane (if existent) is estimated by a RANSAC-type procedure. The world reference frame is moved from the camera frame of the first view to the barycenter of the measured subset of this plane with its z-axis aligned with the ground plane normal. Selecting this option is never harmful as the relative poses of all views is maintained. Aligning the world coordinates system with the ground plane is beneficial for volume estimation. 
 
@@ -84,7 +84,7 @@ This tab contains all parameters related to view alignment. More infos on the SI
 
 Parameters of screened [Poisson surface reconstruction](http://www.cs.jhu.edu/~misha/Code/PoissonRecon/Version5.71/).
 
-- *Depth* This integer is the maximum depth of the tree that will be used for surface reconstruction. Running at depth d corresponds to solving on a voxel grid whose resolution is no larger than 2^d x 2^d x 2^d. Note that since the reconstructor adapts the octree to the sampling density, the specified reconstruction depth is only an upper bound.
+- *Depth* This is integer the maximum depth of the tree that will be used for surface reconstruction. Running at depth d corresponds to solving on a voxel grid whose resolution is no larger than 2^d x 2^d x 2^d. Note that since the reconstructor adapts the octree to the sampling density, the specified reconstruction depth is only an upper bound.
 - *Point weight* This floating point value specifies the importance that interpolation of the point samples is given in the formulation of the screened Poisson equation. The results of the original (unscreened) Poisson Reconstruction can be obtained by setting this value to 0.
 - *Samples per node* This floating point value specifies the minimum number of sample points that should fall within an octree node as the octree construction is adapted to sampling density. For noise-free samples, small values in the range [1.0 - 5.0] can be used. For more noisy samples, larger values in the range [15.0 - 20.0] may be needed to provide a smoother, noise-reduced, reconstruction.
 - *Scale* This floating point value specifies the ratio between the diameter of the cube used for reconstruction and the diameter of the samples' bounding cube.
