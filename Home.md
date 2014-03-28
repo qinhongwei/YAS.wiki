@@ -2,9 +2,9 @@ Home | [Documentation](Documentation.md) | [Tutorials](Tutorials.md)
 
 # Quickstart
 
-1. [Introduction](#Introduction)
-2. [Building YAS](#Build instructions)
-3. [Basic usage](#Basic usage)
+1. [Introduction](#markdown-header-introduction)
+2. [Building YAS](#markdown-header-build-instructions)
+3. [Basic usage](#markdown-header-basic-usage)
 
 ## Introduction
 
