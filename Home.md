@@ -107,7 +107,7 @@ The build process on MacOS is slightly more involved, the reason being that Open
 
 The basic reconstruction workflow is as follows:
 
-1. Start the live stream by clicking *Run* in the main window or load previous raw measurements stored in EXR format (see below).
+1. Start the live stream by clicking **Run** in the main window or load previous raw measurements stored in EXR format (see below).
 2. Click on **Store** to add an RGBD image to the sparse set used for reconstruction. Make sure that there is enough overlap between two views. In our experience, roughly eight images taken from all around the object are sufficient for a complete reconstruction. Yet, the common wisdom applies that the smaller the baseline (in terms of translation **and** rotation), the likely it is that the alignment will be successful. Do not worry about holes. They will be filled in during Poisson reconstruction. The spin box in the lower left lets you iterate through all acquired images, the respective depth and RGB images being displayed in the lower half of the main window.
  
     **Hint**: Save and re-load raw data to EXR format with **File:Save all...** respectively **File:Open**.
