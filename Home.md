@@ -120,3 +120,5 @@ The basic reconstruction workflow is as follows:
     **Caveat**: At the present time, the third-party open-source code for Poisson reconstruction does not perform as well as the one integrated in Meshlab. We will investigate the issue and fix it in future releases. For the time being, it is recommended to export the aligned oriented point clouds to PLY (choose **Save all...** from the **File** menu, enter a prefix, select *PLY* from the combo box in the lower right of the dialogue and hit **OK**), import them to Meshlab, merge visible layers (right-click on the layers panel, don't forget to check *Keep unreferenced vertices*), and finally start mesh reconstruction with **Filter:Point Set:Surface Reconstruction:Poisson**. 
 
 A more detailed [tutorial](Tutorials.md) on the basic usage of YAS including a screencast is coming soon. 
+
+Readme: forked from the original authors.
