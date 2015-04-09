@@ -121,4 +121,4 @@ The basic reconstruction workflow is as follows:
 
 A more detailed [tutorial](Tutorials.md) on the basic usage of YAS including a screencast is coming soon. 
 
-Readme: forked from the original authors. 20150409
+Readme: forked from the original authors. 20150409.
